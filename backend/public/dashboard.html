@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QDrillOps - 石油钻井监控系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <div class="header">
+        <div class="logo">
+            <h1>QDrillOps</h1>
+            <p>智能钻井过程监控及优化系统</p>
+        </div>
+        <div class="user-info">
+            <span id="currentUser">管理员</span>
+            <button id="logoutBtn" class="btn btn-secondary">退出登录</button>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-tachometer-alt"></i> 仪表盘</a></li>
+                    <li><a href="#"><i class="fas fa-oil-well"></i> 钻井监控</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> 数据分析</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> 系统设置</a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> 报表管理</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        <div class="content">
+            <div class="dashboard-header">
+                <h2>仪表盘</h2>
+                <div class="dashboard-controls">
+                    <button class="btn btn-primary"><i class="fas fa-sync"></i> 刷新数据</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <h3>实时钻井状态</h3>
+                    <div class="widget-content">
+                        <p>当前在线钻井设备: <strong>12</strong> 台</p>
+                        <p>正常运行: <strong>10</strong> 台</p>
+                        <p>维护中: <strong>2</strong> 台</p>
+                    </div>
+                </div>
+                
+                <div class="widget">
+                    <h3>今日产量</h3>
+                    <div class="widget-content">
+                        <p>原油产量: <strong>1,250</strong> 吨</p>
+                        <p>天然气产量: <strong>8,750</strong> 立方米</p>
+                    </div>
+                </div>
+                
+                <div class="widget">
+                    <h3>系统告警</h3>
+                    <div class="widget-content">
+                        <p>紧急告警: <strong class="alert-danger">0</strong></p>
+                        <p>一般告警: <strong class="alert-warning">3</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutBtn = document.getElementById('logoutBtn');
+            const currentUser = document.getElementById('currentUser');
+            
+            // 获取当前用户信息
+            async function loadUserInfo() {
+                try {
+                    const user = await api.getCurrentUser();
+                    if (user && user.realName) {
+                        currentUser.textContent = user.realName;
+                    }
+                } catch (error) {
+                    console.error('获取用户信息失败:', error);
+                }
+            }
+            
+            // 退出登录
+            logoutBtn.addEventListener('click', function() {
+                api.clearToken();
+                window.location.href = '/login.html';
+            });
+            
+            // 页面加载时获取用户信息
+            loadUserInfo();
+        });
+    </script>
+</body>
+</html>

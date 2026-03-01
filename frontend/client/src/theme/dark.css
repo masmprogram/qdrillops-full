@@ -1,0 +1,20 @@
+/* Dark Theme Variables */
+:root {
+  --bg-base: #1a1a1a;
+  --bg-surface: #2d2d2d;
+  --bg-elevated: #3a3a3a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --border-color: #444444;
+  --primary-color: #1890ff;
+  --success-color: #52c41a;
+  --warning-color: #faad14;
+  --error-color: #f5222d;
+  --header-bg: #262626;
+  --sidebar-bg: #262626;
+}
+
+body.dark-theme {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}

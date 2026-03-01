@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QDrillOps - 智能钻井过程监控及优化系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="logo">
+                <h1>QDrillOps</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#dashboard">综合大屏</a></li>
+                    <li><a href="#drilling">钻井工程</a></li>
+                    <li><a href="#logging">测录井</a></li>
+                    <li><a href="#well-control">井控安全</a></li>
+                </ul>
+            </nav>
+            <div class="toolbar">
+                <button id="system-btn">系统管理</button>
+                <select id="language-select">
+                    <option value="zh-CN">中文</option>
+                    <option value="en-US">English</option>
+                </select>
+                <label class="switch">
+                    <input type="checkbox" id="unit-switch">
+                    <span class="slider"></span>
+                </label>
+                <span id="unit-label">公制</span>
+                <div class="user-info">
+                    <span id="user-name">用户</span>
+                    <img src="avatar.png" alt="用户头像" class="avatar">
+                </div>
+            </div>
+        </header>
+        <div class="main-content">
+            <aside class="sider">
+                <nav class="sub-nav">
+                    <ul id="sub-menu">
+                        <!-- 动态加载 -->
+                    </ul>
+                </nav>
+            </aside>
+            <main class="content">
+                <div id="router-view">
+                    <!-- 路由内容 -->
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

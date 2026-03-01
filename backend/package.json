@@ -1,0 +1,38 @@
+{
+  "name": "qdrill-ops",
+  "version": "1.0.0",
+  "description": "Real-time drilling monitoring and analysis system for petroleum exploration",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "migrate": "ts-node scripts/migrate-db.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "petroleum",
+    "drilling",
+    "monitoring",
+    "real-time",
+    "oil-gas"
+  ],
+  "author": "ql911119@163.com",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/rate-limit": "^10.3.0",
+    "@types/bcrypt": "^6.0.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/jsonwebtoken": "^9.0.10",
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.6.2",
+    "fastify": "^5.7.4",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

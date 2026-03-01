@@ -1,0 +1,144 @@
+{
+  "pages": [
+    {
+      "name": "login",
+      "route": "/login",
+      "components": [
+        {
+          "type": "FullScreenWrapper",
+          "properties": {
+            "backgroundImage": "oilfield_dark.jpg"
+          }
+        },
+        {
+          "type": "LoginForm",
+          "properties": {
+            "fields": [
+              {"name": "username", "label": "工号", "type": "text"},
+              {"name": "password", "label": "密码", "type": "password"}
+            ],
+            "actions": [
+              {
+                "trigger": "onSubmit",
+                "pipeline": [
+                  {
+                    "action": "apiCall",
+                    "config": {
+                      "method": "POST",
+                      "url": "/api/v1/auth/login",
+                      "body": "{{formData}}"
+                    }
+                  },
+                  {
+                    "action": "setStorage",
+                    "config": {
+                      "key": "Global_Token",
+                      "value": "{{response.data.token}}"
+                    }
+                  },
+                  {
+                    "action": "navigate",
+                    "config": {
+                      "to": "/dashboard"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "route": "/dashboard",
+      "layout": "Admin_Layout",
+      "components": [
+        {
+          "type": "DashboardWidget",
+          "properties": {
+            "title": "钻井状态概览",
+            "widgets": [
+              {"type": "statusCard", "dataKey": "wellStatus"},
+              {"type": "chart", "dataKey": "drillingMetrics"},
+              {"type": "alertList", "dataKey": "activeAlerts"}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "name": "Admin_Layout",
+      "components": [
+        {
+          "type": "HeaderPanel",
+          "properties": {
+            "height": 64,
+            "sections": {
+              "left": [
+                {"type": "Image", "src": "logo.png", "alt": "QDrillOps Logo"},
+                {"type": "Text", "content": "QDrillOps 智能钻井监控系统"}
+              ],
+              "center": [
+                {
+                  "type": "HorizontalMenu",
+                  "items": [
+                    {"label": "综合大屏", "route": "/dashboard"},
+                    {"label": "钻井工程", "route": "/drilling"},
+                    {"label": "测录井", "route": "/logging"},
+                    {"label": "井控安全", "route": "/well-control"}
+                  ]
+                }
+              ],
+              "right": [
+                {"type": "IconButton", "icon": "settings", "route": "/system"},
+                {
+                  "type": "Dropdown",
+                  "options": [
+                    {"value": "zh-CN", "label": "中文"},
+                    {"value": "en-US", "label": "English"}
+                  ],
+                  "bindTo": "Current_Locale"
+                },
+                {
+                  "type": "Switch",
+                  "options": [
+                    {"value": "Metric", "label": "公制"},
+                    {"value": "Imperial", "label": "英制"}
+                  ],
+                  "bindTo": "Current_Unit_System"
+                },
+                {
+                  "type": "IconSwitch",
+                  "icons": ["sun", "moon"],
+                  "bindTo": "Current_Theme"
+                },
+                {
+                  "type": "Avatar",
+                  "bindTo": "{{User.real_name}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "SiderPanel",
+          "properties": {
+            "collapsible": true,
+            "menuSource": "dynamic",
+            "dataSource": "{{Active_Module}}"
+          }
+        },
+        {
+          "type": "RouterView",
+          "properties": {
+            "padding": 16,
+            "backgroundColor": "var(--bg-base)"
+          }
+        }
+      ]
+    }
+  ]
+}
